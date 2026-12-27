@@ -1,0 +1,85 @@
+1
+00:00:00,400 --> 00:00:04,200
+You search for “fix a flat”
+in a bike repair app.
+
+2
+00:00:04,600 --> 00:00:08,300
+The first result? “Repair a punctured tire.”
+
+3
+00:00:08,700 --> 00:00:12,000
+Only one word matches, and it's just “a.”
+
+4
+00:00:12,400 --> 00:00:16,400
+How did vector search find the right guide?
+
+5
+00:00:17,300 --> 00:00:21,900
+Before you search,
+an embedding model reads each guide.
+
+6
+00:00:22,200 --> 00:00:26,600
+It turns the text into a list
+of numbers called a vector.
+
+7
+00:00:27,000 --> 00:00:31,100
+Training teaches the model to give
+related passages similar vectors.
+
+8
+00:00:31,100 --> 00:00:33,500
+The app stores them in an index.
+
+9
+00:00:34,300 --> 00:00:39,200
+Now the same model turns “fix
+a flat” into a query vector.
+
+10
+00:00:39,600 --> 00:00:44,700
+Real vectors can have hundreds of
+dimensions. Let's draw just two.
+
+11
+00:00:45,400 --> 00:00:50,000
+Each pair of numbers tells us
+where to put the tip of an arrow.
+
+12
+00:00:51,300 --> 00:00:56,500
+We can compare directions using
+cosine similarity. Watch the angle.
+
+13
+00:00:56,900 --> 00:01:02,300
+At ninety degrees, the score is zero.
+A smaller angle gives a higher score.
+
+14
+00:01:02,700 --> 00:01:07,400
+At ten degrees, it's about
+zero point nine eight.
+
+15
+00:01:09,300 --> 00:01:13,200
+The app ranks the guides by
+score and returns the top two.
+
+16
+00:01:13,600 --> 00:01:17,900
+With millions of guides, an approximate
+index can skip many comparisons,
+
+17
+00:01:17,900 --> 00:01:19,600
+though it may miss a match.
+
+18
+00:01:20,000 --> 00:01:24,600
+Here, the tire guide wins because its
+vector points closest to our query.
+
